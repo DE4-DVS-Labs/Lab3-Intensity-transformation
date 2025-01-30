@@ -43,8 +43,8 @@ To compute the negative image and display both the original and the negative ima
 
 ```
 g1 = imadjust(f, [0 1], [1 0])
-figure                          % open a new figure window
-imshowpair(f, g1, 'montage')
+figure              % open a new figure window
+montage({f, g1})
 ```
 >The 2nd parameter of _imadjust_ is in the form of [low_in high_in], where the values are between 0 and 1.  [0 1] means that the input image is to be adjusted to within 1% of the bottom and top pixel values.  
 
@@ -90,7 +90,7 @@ s = 1 ./ (1.0 + (k ./ (r + eps)) .^ E);
 g = uint8(255*s);
 imshowpair(f, g, "montage")
 ```
-_esp_ is a special Matlab constant which has the smallest value possible for a double precision floating point number on your computer.  Adding this to _r_ is necessary to avoid division by 0.
+_eps_ is a special Matlab constant which has the smallest value possible for a double precision floating point number on your computer.  Adding this to _r_ is necessary to avoid division by 0.
 
 Matlab function *_mean2_* computes the average value of a 2-D matrix.  Since the equation operates on floating numbers, we need to convert the image intensity, which is of type _uint8_ to type _double_ and store it in _r_.  We then compute the contrast stretched image by applying the stretch function element-by-element, and store the result in _s_.  
 
